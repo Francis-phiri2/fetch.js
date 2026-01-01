@@ -1,0 +1,148 @@
+:root {
+  --bg-1: #def71f;
+  --card: #ffffff;
+  --accent: #ff6b81;
+  --accent-2: #ff4d6d;
+  --muted: #6b7280;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial;
+  background: linear-gradient(180deg, var(--bg-1), #ffffff);
+  color: #222;
+}
+
+.container {
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+.Pokémon-fetcher {
+  width: 100%;
+  max-width: 520px;
+  background: var(--card);
+  padding: 28px;
+  border-radius: 14px;
+  box-shadow: 0 12px 30px rgba(18, 38, 63, 0.08);
+  text-align: center;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.Pokémon-fetcher:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px rgba(18, 38, 63, 0.12);
+}
+
+.Pokémon-fetcher h1 {
+  margin-bottom: 8px;
+  font-size: 26px;
+  color: #111827;
+  letter-spacing: -0.3px;
+}
+
+#description {
+  margin-bottom: 16px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+/* Input and button styling */
+input#pokemonName {
+  display: block;
+  width: 100%;
+  max-width: 480px;
+  margin: 14px auto 10px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid #e6e9ee;
+  font-size: 15px;
+  color: #111;
+  transition: box-shadow 0.12s ease, border-color 0.12s ease;
+}
+
+input#pokemonName:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 8px 22px rgba(255, 107, 129, 0.12);
+}
+
+button {
+  display: inline-block;
+  padding: 8px 8px;
+  margin-top: 5px;
+  border-radius: 10px;
+  border: none;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.12s ease;
+}
+
+.search-box {
+  display: flex;
+  align-items: center; /* vertically align */
+  gap: 10px; /* space between input & button */
+  justify-content: center;
+}
+
+.search-box input {
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  width: 220px;
+  outline: none;
+}
+
+#pokemonSprite {
+  display: block;
+  margin: 18px auto 0;
+  max-width: 180px;
+  width: 35%;
+  transition: opacity 0.22s ease, transform 0.26s ease;
+}
+
+.fade-in {
+  animation: fadeIn 0.32s ease both;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 520px) {
+  .Pokémon-fetcher {
+    padding: 20px;
+    border-radius: 12px;
+  }
+  .Pokémon-fetcher h1 {
+    font-size: 22px;
+  }
+  input#pokemonName {
+    font-size: 14px;
+  }
+}
+
+/* subtle utility */
+.muted {
+  color: var(--muted);
+}
